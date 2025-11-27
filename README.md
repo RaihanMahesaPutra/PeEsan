@@ -1,34 +1,35 @@
-# 📚 Dokumentasi Database: Sistem Rental Game Konsol
+# 🎮 Dokumentasi Database Rental Game Console
 
-Dokumentasi ini mencakup rincian teknis untuk 8 tabel utama yang digunakan dalam sistem manajemen rental konsol game. Database ini dirancang untuk menangani pengguna, inventaris aset, transaksi penyewaan, serta pencatatan pembayaran dan denda.
+Dokumentasi ini merepresentasikan struktur database yang digunakan dalam file `database.dbml`. Database ini terdiri dari 8 tabel yang saling berelasi untuk menangani manajemen pengguna, inventaris, transaksi sewa, dan pembayaran.
 
-## 🗺️ Entity Relationship Diagram (ERD)
+## 🗺️ Skema Relasi (ERD)
 
-Berikut adalah gambaran relasi antar tabel dalam database ini:
+Diagram berikut digenerate berdasarkan struktur tabel yang telah didefinisikan:
 
 ```mermaid
 erDiagram
-    USERS ||--o{ PENYEWAAN : "menyewa"
-    USERS ||--o{ PEMBAYARAN : "memverifikasi (admin)"
-    PLATFORM ||--o{ BARANG : "memiliki"
-    KATEGORI ||--o{ BARANG : "memiliki"
-    BARANG ||--o{ INVENTARIS : "detail unit fisik"
-    BARANG ||--o{ GAMBAR_BARANG : "memiliki gambar"
-    INVENTARIS ||--o{ PENYEWAAN : "disewa dalam transaksi"
-    PENYEWAAN ||--o{ PEMBAYARAN : "memiliki tagihan"
+    users ||--o{ penyewaan : "penyewa_id"
+    users ||--o{ pembayaran : "verified_by (admin)"
+    platform ||--o{ barang : "platform_id"
+    kategori ||--o{ barang : "kategori_id"
+    barang ||--o{ inventaris : "jenis_id"
+    barang ||--o{ gambar_barang : "jenis_id"
+    inventaris ||--o{ penyewaan : "inventaris_id"
+    penyewaan ||--o{ pembayaran : "transaksi_id"
 
-    USERS {
+    users {
         int id_users PK
         string email
         enum role
     }
-    BARANG {
+    barang {
         int id_barang PK
         string nama_jenis
-        decimal harga_sewa
+        decimal harga_sewa_per_hari
     }
-    PENYEWAAN {
+    penyewaan {
         int id_transaksi PK
         date tanggal_mulai
         date tanggal_selesai
+        enum status_transaksi
     }
