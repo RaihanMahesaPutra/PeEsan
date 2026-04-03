@@ -1,0 +1,99 @@
+/* Import Google Font Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary-dark: #000000;
+    --text-main: #1A1A1A;
+    --text-muted: #71717A;
+    --bg-light: #FFFFFF;
+    --accent-gray: #F4F4F5;
+    --border-color: #E4E4E7;
+    --font-main: 'Inter', sans-serif;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* NAVBAR */
+.navbar-glass {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 20px 0;
+}
+
+/* HERO */
+.hero-section {
+    padding: 120px 0 80px;
+    background: radial-gradient(circle at 80% 20%, rgba(244, 244, 245, 1) 0%, rgba(255, 255, 255, 0) 50%);
+}
+
+.hero-heading {
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 24px;
+}
+
+/* KATALOG & CARA SEWA CARD */
+.product-card, .step-card {
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 30px;
+    background: #FFFFFF;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.product-card:hover, .step-card:hover {
+    border-color: var(--primary-dark);
+    transform: translateY(-5px);
+}
+
+.card-img-container {
+    background: #F8F8F8;
+    border-radius: 16px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+/* BUTTONS */
+.btn-black {
+    background: var(--primary-dark);
+    color: white;
+    padding: 14px 30px;
+    border-radius: 100px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn-black:hover {
+    background: #27272A;
+    color: white;
+}
+
+/* STEPS SPECIFIC */
+.step-number {
+    font-size: 12px;
+    font-weight: 800;
+    color: #A1A1AA;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.step-icon {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: var(--primary-dark);
+}

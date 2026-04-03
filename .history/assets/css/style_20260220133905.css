@@ -1,0 +1,131 @@
+/* Import Google Font Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary-dark: #000000;
+    --text-main: #1A1A1A;
+    --text-muted: #71717A;
+    --bg-light: #FFFFFF;
+    --accent-gray: #F4F4F5;
+    --border-color: #E4E4E7;
+    --font-main: 'Inter', sans-serif;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* NAVBAR - Dibuat lebih ramping */
+.navbar-glass {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 0; /* Dikurangi dari 20px agar lebih naik */
+    transition: all 0.3s;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--primary-dark) !important;
+}
+
+.nav-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted) !important;
+    margin: 0 10px;
+}
+
+.nav-link.active, .nav-link:hover {
+    color: var(--primary-dark) !important;
+}
+
+/* HERO SECTION - Posisi dinaikkan */
+.hero-section {
+    padding: 80px 0 100px; /* Padding atas dikurangi dari 160px ke 80px */
+    background: radial-gradient(circle at 80% 20%, rgba(244, 244, 245, 1) 0%, rgba(255, 255, 255, 0) 50%);
+    min-height: 80vh; /* Memastikan konten tetap proporsional */
+    display: flex;
+    align-items: center;
+}
+
+.hero-heading {
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -3px;
+    margin-bottom: 24px;
+    color: var(--primary-dark);
+}
+
+.hero-sub {
+    font-size: 18px;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin-bottom: 32px;
+}
+
+/* CARDS & BUTTONS */
+.product-card, .step-card {
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 32px;
+    background: #FFFFFF;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 100%;
+}
+
+.product-card:hover, .step-card:hover {
+    border-color: var(--primary-dark);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+}
+
+.card-img-container {
+    background: #F8F8F8;
+    border-radius: 20px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.btn-black {
+    background: var(--primary-dark);
+    color: white;
+    padding: 16px 40px;
+    border-radius: 100px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+    border: none;
+}
+
+.btn-black:hover {
+    background: #27272A;
+    color: white;
+    transform: scale(1.02);
+}
+
+/* STEP SPECIFIC */
+.step-number {
+    font-size: 11px;
+    font-weight: 800;
+    color: #A1A1AA;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.step-icon {
+    font-size: 32px;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+}

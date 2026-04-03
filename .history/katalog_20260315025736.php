@@ -1,0 +1,147 @@
+<?php include 'koneksi.php'; ?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Lengkap - Srome Console</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        /* CSS Menyesuaikan Tema Srome Console */
+        body { font-family: 'Poppins', sans-serif; background-color: #fafafa; }
+        .page-header { background: #fff; padding: 60px 0; border-bottom: 1px solid #eaeaea; }
+        .page-title { font-size: 3rem; font-weight: 800; letter-spacing: -1px; }
+        
+        .btn-black { background: #000; color: #fff; padding: 10px 24px; border-radius: 50px; text-decoration: none; font-weight: 600; transition: 0.3s; border: 1px solid #000; }
+        .btn-black:hover { background: #333; color: #fff; transform: translateY(-2px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+        
+        .product-card { background: #fff; border-radius: 20px; padding: 25px; border: 1px solid #eee; transition: 0.3s; display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
+        .card-img-container { height: 180px; background: #f8f9fa; border-radius: 15px; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+        .product-card:hover .card-img-container { background: #f1f3f5; }
+        
+        /* Form Pencarian Minimalis */
+        .search-box { background: #fff; border-radius: 16px; border: 1px solid #eee; box-shadow: 0 10px 30px rgba(0,0,0,0.02); }
+        .form-control:focus, .form-select:focus { box-shadow: none; border-color: #000; }
+    </style>
+</head>
+<body>
+
+    <?php include 'navbar.php'; ?>
+
+    <section class="page-header text-center">
+        <div class="container">
+            <h1 class="page-title mb-3">Full Catalog.</h1>
+            <p class="text-muted fs-5">Temukan konsol dan aksesoris terbaik untuk pengalaman gaming maksimal.</p>
+        </div>
+    </section>
+
+    <div class="container py-5">
+        
+        <div class="search-box p-4 mb-5">
+            <form method="GET" action="katalog.php" class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label fw-bold small text-muted text-uppercase mb-2">Pencarian</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                        <input type="text" name="cari" class="form-control border-start-0 ps-0" placeholder="Cari nama konsol..." value="<?= isset($_GET['cari']) ? htmlspecialchars($_GET['cari']) : '' ?>">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold small text-muted text-uppercase mb-2">Platform</label>
+                    <select name="platform" class="form-select">
+                        <option value="">Semua Platform</option>
+                        <?php
+                        $sql_p = mysqli_query($koneksi, "SELECT * FROM platforms");
+                        while($p = mysqli_fetch_array($sql_p)){
+                            $selected = (isset($_GET['platform']) && $_GET['platform'] == $p['id_platform']) ? 'selected' : '';
+                            echo "<option value='{$p['id_platform']}' $selected>{$p['nama_platform']}</option>";
+                        }
+                        ?>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-black w-100"><i class="bi bi-sliders me-2"></i> Terapkan</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="row g-4">
+            <?php
+            // Logika Filter Query dengan Keamanan Tambahan
+            $kondisi_query = "WHERE products.status = 'Aktif'";
+            
+            if (isset($_GET['cari']) && trim($_GET['cari']) != '') {
+                $cari = mysqli_real_escape_string($koneksi, $_GET['cari']);
+                $kondisi_query .= " AND products.nama_jenis LIKE '%$cari%'";
+            }
+            if (isset($_GET['platform']) && trim($_GET['platform']) != '') {
+                $platform = mysqli_real_escape_string($koneksi, $_GET['platform']);
+                $kondisi_query .= " AND products.platform_id = '$platform'";
+            }
+
+            $query = "SELECT products.*, platforms.nama_platform 
+                      FROM products 
+                      JOIN platforms ON products.platform_id = platforms.id_platform 
+                      $kondisi_query
+                      ORDER BY products.id_barang DESC";
+            
+            $result = mysqli_query($koneksi, $query);
+
+            if (mysqli_num_rows($result) > 0) {
+                while($row = mysqli_fetch_assoc($result)) {
+            ?>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="product-card h-100">
+                            <div class="card-img-container mb-4 position-relative">
+                                <i class="bi bi-joystick display-3 text-muted opacity-25"></i>
+                                <span class="position-absolute top-0 end-0 m-3 badge bg-white text-dark border shadow-sm rounded-pill px-3 py-2 fw-bold" style="font-size: 0.75rem;">
+                                    <i class="bi bi-check2-circle text-success me-1"></i> Ready
+                                </span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted small fw-bold text-uppercase" style="letter-spacing: 1px;"><?= $row['nama_platform'] ?></span>
+                            </div>
+                            
+                            <h4 class="fw-bold mb-3"><?= $row['nama_jenis'] ?></h4>
+                            <p class="text-muted small mb-4" style="line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                                <?= $row['deskripsi'] ?>
+                            </p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top">
+                                <div>
+                                    <span class="d-block text-muted small">Daily Rate</span>
+                                    <span class="fw-bold fs-5 text-dark">Rp <?= number_format($row['harga_sewa_per_hari']) ?></span>
+                                </div>
+                                <a href="detail.php?id=<?= $row['id_barang'] ?>" class="btn-black btn-sm px-4 py-2">Details</a>
+                            </div>
+                        </div>
+                    </div>
+            <?php
+                }
+            } else {
+                echo "
+                <div class='col-12'>
+                    <div class='text-center py-5 bg-white rounded-4 border' style='border-style: dashed !important;'>
+                        <i class='bi bi-search display-1 text-muted opacity-25 mb-3'></i>
+                        <h4 class='fw-bold text-dark'>Konsol tidak ditemukan</h4>
+                        <p class='text-muted'>Pencarian Anda tidak membuahkan hasil. Coba kata kunci yang lain.</p>
+                        <a href='katalog.php' class='btn btn-outline-dark rounded-pill px-4 mt-2'>Tampilkan Semua</a>
+                    </div>
+                </div>";
+            }
+            ?>
+        </div>
+    </div>
+
+    <?php include 'footer.php'; ?>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
