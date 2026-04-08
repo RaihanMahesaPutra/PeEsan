@@ -424,7 +424,7 @@
                     <h2 class="display-5 fw-bold mb-3">Siap Main PlayStation?</h2>
                     <p class="lead text-white-50 mb-4">Ribuan jam gameplay menanti Anda. Pesan sekarang sebelum kehabisan slot liburan.</p>
                     <div class="d-flex justify-content-center gap-3">
-                        <a href="katalog.php" class="btn btn-light text-dark fw-bold rounded-pill px-5 py-3">Sewa Sekarang</a>
+                        <a href="katalog.php" class="btn btn-outline-light fw-bold rounded-pill px-5 py-3">Sewa Sekarang</a>
                         <a href="syarat.php" class="btn btn-outline-light rounded-pill px-5 py-3">Baca Aturan</a>
                     </div>
                 </div>

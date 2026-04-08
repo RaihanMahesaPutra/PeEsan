@@ -12,23 +12,23 @@
     <link rel="stylesheet" href="assets/css/style.css">
 
     <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #fafafa; transition: background-color 0.3s; }
         body > section:nth-of-type(1), 
         body > div.container:nth-of-type(1) { padding-top: 130px !important; }
         
-        body { font-family: 'Poppins', sans-serif; background-color: #fafafa; }
-        .page-header { background: #fff; padding: 60px 0; border-bottom: 1px solid #eaeaea; }
+        .page-header { background: #fff; padding: 60px 0; border-bottom: 1px solid #eaeaea; transition: 0.3s; }
         .page-title { font-size: 3rem; font-weight: 800; letter-spacing: -1px; }
-        
-        .btn-black { background: #000; color: #fff; padding: 10px 24px; border-radius: 50px; text-decoration: none; font-weight: 600; transition: 0.3s; border: 1px solid #000; }
-        .btn-black:hover { background: #333; color: #fff; transform: translateY(-2px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
         
         .product-card { background: #fff; border-radius: 20px; padding: 25px; border: 1px solid #eee; transition: 0.3s; display: flex; flex-direction: column; }
         .product-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
         .card-img-container { height: 180px; background: #f8f9fa; border-radius: 15px; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
-        .product-card:hover .card-img-container { background: #f1f3f5; }
         
         .search-box { background: #fff; border-radius: 16px; border: 1px solid #eee; box-shadow: 0 10px 30px rgba(0,0,0,0.02); }
-        .form-control:focus, .form-select:focus { box-shadow: none; border-color: #000; }
+        .btn-black { background: #000; color: #fff; padding: 10px 24px; border-radius: 50px; text-decoration: none; font-weight: 600; transition: 0.3s; border: 1px solid #000; }
+        .btn-black:hover { background: #333; color: #fff; transform: translateY(-2px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+        
+        /* Dukungan Dark Mode Khusus Halaman Ini */
+        [data-bs-theme="dark"] .page-header { background-color: #161616; border-color: #2a2a2a; }
     </style>
 </head>
 <body>
@@ -37,12 +37,12 @@
 
     <section class="page-header text-center">
         <div class="container">
-            <h1 class="page-title mb-3">Full Catalog.</h1>
+            <h1 class="page-title text-dark mb-3">Full Catalog.</h1>
             <p class="text-muted fs-5">Temukan konsol dan aksesoris terbaik untuk pengalaman gaming maksimal.</p>
         </div>
     </section>
 
-    <div class="container py-5">
+    <div class="container py-5 mb-5">
         
         <div class="search-box p-4 mb-5">
             <form method="GET" action="katalog.php" class="row g-3 align-items-end">
@@ -67,7 +67,7 @@
                     </select>
                 </div>
                 <div class="col-md-3">
-                    <button type="submit" class="btn btn-black w-100"><i class="bi bi-sliders me-2"></i> Terapkan</button>
+                    <button type="submit" class="btn-black w-100"><i class="bi bi-sliders me-2"></i> Terapkan</button>
                 </div>
             </form>
         </div>
@@ -117,7 +117,7 @@
                                 <span class="text-muted small fw-bold text-uppercase" style="letter-spacing: 1px;"><?= $row['nama_platform'] ?></span>
                             </div>
                             
-                            <h4 class="fw-bold mb-3"><?= $row['nama_jenis'] ?></h4>
+                            <h4 class="fw-bold mb-3 text-dark"><?= $row['nama_jenis'] ?></h4>
                             <p class="text-muted small mb-4" style="line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
                                 <?= $row['deskripsi'] ?>
                             </p>
@@ -140,7 +140,7 @@
                         <i class='bi bi-search display-1 text-muted opacity-25 mb-3'></i>
                         <h4 class='fw-bold text-dark'>Konsol tidak ditemukan</h4>
                         <p class='text-muted'>Pencarian Anda tidak membuahkan hasil. Coba kata kunci yang lain.</p>
-                        <a href='katalog.php' class='btn btn-outline-dark rounded-pill px-4 mt-2'>Tampilkan Semua</a>
+                        <a href='katalog.php' class='btn-black rounded-pill px-4 mt-3'>Tampilkan Semua</a>
                     </div>
                 </div>";
             }

@@ -4,90 +4,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Syarat & Ketentuan - Rental PS</title>
+    <title>Syarat & Ketentuan - Srome Console</title>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #fafafa; }
+        .hero-terms { background-color: #000; padding: 160px 0 100px; text-align: center; color: white; border-bottom: 2px solid #222; }
+        
+        .accordion-button { font-weight: 600; padding: 20px; font-size: 1.05rem; }
+        .accordion-button:focus { box-shadow: none; }
+        .accordion-item { border-radius: 16px !important; overflow: hidden; margin-bottom: 15px; border: 1px solid #eaeaea; box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
+        .accordion-body { padding: 20px; line-height: 1.8; font-size: 0.95rem; }
+        
+        /* Dark Mode Specific Overrides */
+        [data-bs-theme="dark"] .hero-terms { background-color: #0a0a0a; border-bottom: 1px solid #222; }
+        [data-bs-theme="dark"] .accordion-item { border-color: #2a2a2a; background-color: #1a1a1a; }
+        [data-bs-theme="dark"] .accordion-button { background-color: #1a1a1a; color: #fff; }
+        [data-bs-theme="dark"] .accordion-button:not(.collapsed) { background-color: #222; color: #fff; }
+        [data-bs-theme="dark"] .accordion-body { color: #ccc; }
+    </style>
 </head>
-<body class="bg-light">
+<body>
 
     <?php include 'navbar.php'; ?>
 
-    <section class="bg-dark text-white py-5 text-center">
+    <section class="hero-terms">
         <div class="container">
-            <h1 class="fw-bold display-5 mt-5">Syarat & Ketentuan</h1>
-            <p class="lead text-white-50">Mohon baca dengan teliti sebelum melakukan penyewaan.</p>
+            <h1 class="fw-bold display-4 mb-3">Terms & Conditions.</h1>
+            <p class="lead text-white-50 mx-auto" style="max-width: 600px;">Harap baca dan pahami panduan berikut demi kenyamanan dan keamanan transaksi penyewaan bersama Srome Console.</p>
         </div>
     </section>
 
-    <div class="container py-5">
+    <div class="container py-5 mb-5">
         <div class="row justify-content-center">
             <div class="col-lg-8">
                 
-                <div class="card border-0 shadow-sm rounded-4 mb-5">
-                    <div class="card-body p-5">
-                        <h4 class="fw-bold text-primary border-bottom pb-2 mb-4"><i class="bi bi-file-earmark-text"></i> Persyaratan Dokumen</h4>
-                        <ul class="list-group list-group-flush mb-4 text-muted">
-                            <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i> Penyewa wajib menyerahkan <b>2 identitas asli</b> yang masih berlaku (E-KTP + SIM / Kartu Keluarga / Kartu Mahasiswa).</li>
-                            <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i> Identitas akan ditahan sebagai jaminan selama masa penyewaan berlangsung.</li>
-                            <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i> Nama pemesan di website harus sama dengan nama di kartu identitas.</li>
-                            <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i> Penyewa bersedia di foto saat serah terima unit barang.</li>
-                        </ul>
+                <h4 class="fw-bold mb-4 mt-4 text-dark"><i class="bi bi-shield-check text-success me-2"></i> Aturan Identitas & Jaminan</h4>
+                <div class="accordion" id="faqAccordion1">
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#aturan1">
+                                Identitas Apa yang Harus Diserahkan?
+                            </button>
+                        </h2>
+                        <div id="aturan1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion1">
+                            <div class="accordion-body text-muted">
+                                Penyewa wajib menjaminkan <b>2 (dua) Identitas Fisik Asli</b> yang masih berlaku. Pilihan identitas yang diterima adalah: KTP (Wajib), SIM, Kartu Mahasiswa (KTM), Paspor, atau Kartu Keluarga (KK) asli. Nama penyewa yang melakukan order di website harus sama dengan nama yang tertera di KTP.
+                            </div>
+                        </div>
+                    </div>
 
-                        <h4 class="fw-bold text-danger border-bottom pb-2 mb-4 mt-5"><i class="bi bi-exclamation-triangle"></i> Aturan Denda & Kerusakan</h4>
-                        <ul class="list-group list-group-flush text-muted">
-                            <li class="list-group-item bg-transparent"><i class="bi bi-x-circle-fill text-danger me-2"></i> Keterlambatan pengembalian unit akan dikenakan denda seharga sewa per-hari dari konsol tersebut.</li>
-                            <li class="list-group-item bg-transparent"><i class="bi bi-x-circle-fill text-danger me-2"></i> Kerusakan segel pada mesin PS akan dikenakan denda Rp 500.000.</li>
-                            <li class="list-group-item bg-transparent"><i class="bi bi-x-circle-fill text-danger me-2"></i> Stik rusak (Analog drift, tombol jebol, dll) akibat kelalaian penyewa wajib ganti rugi biaya perbaikan atau ganti stik baru sesuai harga pasar.</li>
-                            <li class="list-group-item bg-transparent"><i class="bi bi-x-circle-fill text-danger me-2"></i> Segala bentuk tindakan pencurian atau penggelapan unit akan langsung kami proses ke pihak <b>Kepolisian</b>.</li>
-                        </ul>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#aturan2">
+                                Apakah Aman Menitipkan KTP di Sini?
+                            </button>
+                        </h2>
+                        <div id="aturan2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion1">
+                            <div class="accordion-body text-muted">
+                                Sangat aman. Identitas Anda akan kami simpan di dalam brankas khusus bersegel selama masa penyewaan. Kami tidak akan pernah menyalahgunakan data identitas Anda untuk pinjaman online atau kepentingan pihak ketiga.
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <h3 class="fw-bold text-center mb-4">Pertanyaan Umum (FAQ)</h3>
-                <div class="accordion shadow-sm rounded-4 overflow-hidden" id="faqAccordion">
+                <h4 class="fw-bold mb-4 mt-5 text-dark"><i class="bi bi-exclamation-triangle text-warning me-2"></i> Denda & Kerusakan</h4>
+                <div class="accordion" id="faqAccordion2">
                     
-                    <div class="accordion-item border-0 border-bottom">
+                    <div class="accordion-item">
                         <h2 class="accordion-header">
-                            <button class="accordion-button fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                                Apakah konsol bisa diantar jemput ke rumah?
+                            <button class="accordion-button collapsed text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#denda1">
+                                Bagaimana Jika Terlambat Mengembalikan Unit?
                             </button>
                         </h2>
-                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div id="denda1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion2">
                             <div class="accordion-body text-muted">
-                                Tentu bisa! Kami menyediakan layanan antar jemput dengan biaya tambahan sesuai jarak (ongkir dihitung berdasarkan tarif ojek online). Pastikan alamat yang Anda masukkan benar saat checkout.
+                                Kami memberikan toleransi waktu keterlambatan hingga <b>1 Jam</b>. Jika lewat dari batas tersebut tanpa konfirmasi, penyewa akan dikenakan denda sebesar <b>1 Hari Harga Sewa Full</b> dari konsol yang disewa.
                             </div>
                         </div>
                     </div>
 
-                    <div class="accordion-item border-0 border-bottom">
+                    <div class="accordion-item">
                         <h2 class="accordion-header">
-                            <button class="accordion-button collapsed fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                                Apakah game sudah terinstall di dalam PS?
+                            <button class="accordion-button collapsed text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#denda2">
+                                Apa Sanksi Jika Stik atau Konsol Rusak?
                             </button>
                         </h2>
-                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div id="denda2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion2">
                             <div class="accordion-body text-muted">
-                                Ya, semua konsol kami sudah terinstall game-game populer seperti EA FC 24, eFootball, GTA V, God of War, dan Tekken 8. Anda bisa mengecek detail game pada masing-masing halaman produk.
+                                Semua unit telah kami cek sebelum diserahkan. Segala bentuk kerusakan fisik seperti stik pecah, tombol tidak berfungsi (drift), segel konsol rusak, atau kabel putus selama masa sewa menjadi <b>tanggung jawab penuh penyewa</b>. Penyewa wajib mengganti biaya perbaikan servis resmi atau mengganti unit jika terjadi kerusakan fatal.
                             </div>
                         </div>
                     </div>
-
-                    <div class="accordion-item border-0">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button collapsed fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
-                                Bagaimana jika saya ingin memperpanjang masa sewa?
-                            </button>
-                        </h2>
-                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                            <div class="accordion-body text-muted">
-                                Perpanjangan sewa wajib dikonfirmasi ke admin WhatsApp maksimal <b>6 jam sebelum</b> waktu sewa berakhir. Jika stok masih tersedia (tidak di-booking orang lain), perpanjangan bisa dilakukan dengan transfer biaya tambahan.
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
 
             </div>
