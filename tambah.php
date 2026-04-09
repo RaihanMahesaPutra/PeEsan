@@ -1,157 +1,172 @@
-<?php 
-include 'koneksi.php'; 
+<?php
+include 'koneksi.php';
 
 // Cek Admin (KEAMANAN TAMBAHAN)
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
-    echo "<script>alert('Akses Ditolak!'); window.location='login.php';</script>";
+    echo "<script>window.location='login.php';</script>";
     exit;
 }
 
-// PROSES SIMPAN DATA (Langsung di file ini)
-if (isset($_POST['simpan_produk'])) {
+// PROSES SIMPAN DATA
+if (isset($_POST['tambah_produk'])) {
     $nama_jenis  = mysqli_real_escape_string($koneksi, $_POST['nama_jenis']);
     $platform_id = $_POST['platform_id'];
     $kategori_id = $_POST['kategori_id'];
-    $harga       = $_POST['harga']; // Sesuai name form lama Anda
-    $kondisi     = $_POST['kondisi']; // Sesuai name form lama Anda
-    $status      = $_POST['status'];
+    $harga       = $_POST['harga_sewa']; 
+    $kondisi     = mysqli_real_escape_string($koneksi, $_POST['kondisi']); 
     $deskripsi   = mysqli_real_escape_string($koneksi, $_POST['deskripsi']);
     
     // Logika Upload Gambar
-    $gambar_nama = "";
-    if (isset($_FILES['gambar_produk']) && $_FILES['gambar_produk']['name'] != '') {
-        $ext = pathinfo($_FILES['gambar_produk']['name'], PATHINFO_EXTENSION);
-        $gambar_nama = "prod_" . time() . "." . $ext;
-        
-        // Buat folder otomatis jika belum ada
-        if (!is_dir('uploads/produk')) { mkdir('uploads/produk', 0777, true); }
-        
-        $path = "uploads/produk/" . $gambar_nama;
-        move_uploaded_file($_FILES['gambar_produk']['tmp_name'], $path);
-    }
-
-    $query = "INSERT INTO products (nama_jenis, platform_id, kategori_id, harga_sewa_per_hari, deskripsi, kondisi_default, status, gambar_produk) 
-              VALUES ('$nama_jenis', '$platform_id', '$kategori_id', '$harga', '$deskripsi', '$kondisi', '$status', '$gambar_nama')";
+    $foto      = $_FILES['gambar']['name'];
+    $tmp       = $_FILES['gambar']['tmp_name'];
+    $ext       = pathinfo($foto, PATHINFO_EXTENSION);
+    $nama_baru = "prod_" . time() . "." . $ext;
     
-    if (mysqli_query($koneksi, $query)) {
-        echo "<script>alert('Produk Master berhasil ditambahkan!'); window.location='?page=stok';</script>";
+    if (!is_dir('uploads/produk')) { mkdir('uploads/produk', 0777, true); }
+    $path = "uploads/produk/" . $nama_baru;
+
+    if (move_uploaded_file($tmp, $path)) {
+        $query = "INSERT INTO products (nama_jenis, platform_id, kategori_id, harga_sewa_per_hari, kondisi_default, deskripsi, gambar_produk, status, created_at) 
+                  VALUES ('$nama_jenis', '$platform_id', '$kategori_id', '$harga', '$kondisi', '$deskripsi', '$nama_baru', 'Aktif', NOW())";
+        
+        if (mysqli_query($koneksi, $query)) {
+            echo "<script>
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil!',
+                    text: 'Produk $nama_jenis telah ditambahkan.',
+                    confirmButtonColor: '#2563eb'
+                }).then(() => {
+                    window.location.href = '?page=tambah_produk';
+                });
+            </script>";
+        } else {
+            echo "<script>Swal.fire({icon: 'error', title: 'Gagal', text: 'Error Database: " . mysqli_error($koneksi) . "'});</script>";
+        }
     } else {
-        echo "<script>alert('Gagal menambahkan produk: ".mysqli_error($koneksi)."');</script>";
+        echo "<script>Swal.fire({icon: 'error', title: 'Gagal', text: 'Gagal mengunggah gambar.'});</script>";
     }
 }
 ?>
 
-<div class="container-fluid mb-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h4 class="fw-bold text-dark mb-0"><i class="bi bi-box-seam me-2"></i>Tambah Data Produk</h4>
-        <a href="?page=stok" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Kembali ke Stok</a>
+<style>
+    .form-container { max-width: 1000px; margin: 0 auto; }
+    .glass-card { 
+        background: #fff; 
+        border-radius: 20px; 
+        border: 1px solid #edf2f7; 
+        padding: 35px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+    }
+    .preview-box {
+        width: 100%;
+        height: 250px;
+        border: 2px dashed #e2e8f0;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #f8fafc;
+        margin-bottom: 15px;
+    }
+    .preview-box img { width: 100%; height: 100%; object-fit: contain; }
+    
+    [data-bs-theme="dark"] .glass-card { background: #1a1a1a; border-color: #2d2d2d; }
+    [data-bs-theme="dark"] .preview-box { background: #121212; border-color: #333; }
+</style>
+
+<div class="form-container">
+    <div class="mb-4">
+        <h3 class="fw-bold mb-1">Tambah Master Produk</h3>
+        <p class="text-muted small">Kelola platform dan kategori secara dinamis melalui database.</p>
     </div>
 
-    <div class="row">
-        <div class="col-lg-8">
-            <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-body p-4 p-md-5">
+    <form method="POST" enctype="multipart/form-data">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="glass-card">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-bold small text-muted text-uppercase">Nama Produk</label>
+                            <input type="text" name="nama_jenis" class="form-control" placeholder="Contoh: PlayStation 5 Slim" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-muted text-uppercase">Platform</label>
+                            <select name="platform_id" class="form-select" required>
+                                <option value="">-- Pilih Platform --</option>
+                                <?php
+                                $p_query = mysqli_query($koneksi, "SELECT * FROM platforms ORDER BY nama_platform ASC");
+                                while($p = mysqli_fetch_assoc($p_query)) {
+                                    echo "<option value='{$p['id_platform']}'>{$p['nama_platform']}</option>";
+                                }
+                                ?>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-muted text-uppercase">Kategori</label>
+                            <select name="kategori_id" class="form-select" required>
+                                <option value="">-- Pilih Kategori --</option>
+                                <?php
+                                $k_query = mysqli_query($koneksi, "SELECT * FROM categories ORDER BY nama_kategori ASC");
+                                while($k = mysqli_fetch_assoc($k_query)) {
+                                    echo "<option value='{$k['id_kategori']}'>{$k['nama_kategori']}</option>";
+                                }
+                                ?>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-muted text-uppercase">Harga Sewa / Hari</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent">Rp</span>
+                                <input type="number" name="harga_sewa" class="form-control" placeholder="0" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-muted text-uppercase">Kondisi Barang</label>
+                            <input type="text" name="kondisi" class="form-control" placeholder="Contoh: Mulus / Segel" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold small text-muted text-uppercase">Deskripsi</label>
+                            <textarea name="deskripsi" class="form-control" rows="4" placeholder="Spesifikasi atau kelengkapan..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="glass-card">
+                    <label class="form-label fw-bold small text-muted text-uppercase">Foto Utama</label>
+                    <div class="preview-box" id="imagePreview">
+                        <div class="text-center p-3" id="placeholderText">
+                            <i class="bi bi-image text-muted display-4"></i>
+                            <p class="small text-muted mb-0">Klik tombol di bawah</p>
+                        </div>
+                    </div>
+                    <input type="file" name="gambar" id="fileInput" class="form-control" accept="image/*" required onchange="previewImage()">
                     
-                    <form method="POST" enctype="multipart/form-data">
-                        
-                        <h6 class="fw-bold text-primary mb-3">Informasi Dasar</h6>
-                        <div class="mb-4">
-                            <label class="form-label fw-bold small text-muted">Nama Barang (Jenis) <span class="text-danger">*</span></label>
-                            <input type="text" name="nama_jenis" class="form-control form-control-lg bg-light" required placeholder="Contoh: Xbox Series X">
-                        </div>
-
-                        <div class="row g-3 mb-4">
-                            <div class="col-md-6">
-                                <label class="form-label fw-bold small text-muted">Platform <span class="text-danger">*</span></label>
-                                <select name="platform_id" class="form-select bg-light" required>
-                                    <option value="">-- Pilih Platform --</option>
-                                    <?php
-                                    $sql_p = mysqli_query($koneksi, "SELECT * FROM platforms");
-                                    while($p = mysqli_fetch_array($sql_p)){
-                                        echo "<option value='{$p['id_platform']}'>{$p['nama_platform']}</option>";
-                                    }
-                                    ?>
-                                </select>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label fw-bold small text-muted">Kategori <span class="text-danger">*</span></label>
-                                <select name="kategori_id" class="form-select bg-light" required>
-                                    <option value="">-- Pilih Kategori --</option>
-                                    <?php
-                                    $sql_k = mysqli_query($koneksi, "SELECT * FROM categories");
-                                    while($k = mysqli_fetch_array($sql_k)){
-                                        echo "<option value='{$k['id_kategori']}'>{$k['nama_kategori']}</option>";
-                                    }
-                                    ?>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="row g-3 mb-4">
-                            <div class="col-md-6">
-                                <label class="form-label fw-bold small text-muted">Harga Sewa per Hari (Rp) <span class="text-danger">*</span></label>
-                                <div class="input-group">
-                                    <span class="input-group-text border-0 bg-light">Rp</span>
-                                    <input type="number" name="harga" class="form-control bg-light" placeholder="80000" required>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label fw-bold small text-muted">Kondisi Default <span class="text-danger">*</span></label>
-                                <select name="kondisi" class="form-select bg-light">
-                                    <option value="Sangat Baik">Sangat Baik</option>
-                                    <option value="Baik">Baik</option>
-                                    <option value="Lecet">Lecet</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <hr class="my-4 opacity-10">
-                        <h6 class="fw-bold text-primary mb-3">Detail & Tampilan</h6>
-
-                        <div class="mb-4">
-                            <label class="form-label fw-bold small text-muted">Deskripsi Lengkap</label>
-                            <textarea name="deskripsi" class="form-control bg-light" rows="4" placeholder="Cth: Kelengkapan fullset original."></textarea>
-                            <div class="form-text">Deskripsi ini akan muncul di halaman katalog penyewa.</div>
-                        </div>
-
-                        <div class="row g-3 mb-4">
-                            <div class="col-md-8">
-                                <label class="form-label fw-bold small text-muted">Foto Produk</label>
-                                <input type="file" name="gambar_produk" class="form-control bg-light" accept="image/jpeg, image/png, image/jpg" required>
-                                <div class="form-text">Format: JPG, PNG. Gambar akan dipajang di katalog.</div>
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label fw-bold small text-muted">Status Tayang</label>
-                                <select name="status" class="form-select bg-light border-primary text-primary fw-bold">
-                                    <option value="Aktif">Aktif (Tampil)</option>
-                                    <option value="Nonaktif">Nonaktif (Sembunyi)</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="mt-5 d-flex gap-2">
-                            <a href="?page=home" class="btn btn-outline-secondary py-3 px-4 rounded-pill fw-bold">Batal</a>
-                            <button type="submit" name="simpan_produk" class="btn btn-dark w-100 py-3 rounded-pill fw-bold text-uppercase" style="letter-spacing: 1px;">
-                                <i class="bi bi-save me-2"></i> Simpan Master Data
-                            </button>
-                        </div>
-                    </form>
-
+                    <hr class="my-4">
+                    
+                    <button type="submit" name="tambah_produk" class="btn btn-primary w-100 py-3 rounded-pill fw-bold shadow-sm">
+                        <i class="bi bi-cloud-arrow-up-fill me-2"></i> Simpan Master Produk
+                    </button>
+                    <a href="?page=home" class="btn btn-link w-100 text-muted text-decoration-none mt-2 small">Kembali</a>
                 </div>
             </div>
         </div>
-        
-        <div class="col-lg-4 mt-4 mt-lg-0">
-            <div class="card border-0 shadow-sm rounded-4 bg-primary bg-opacity-10 border-start border-primary border-4">
-                <div class="card-body p-4">
-                    <h6 class="fw-bold text-primary mb-3"><i class="bi bi-lightbulb-fill me-2"></i>Alur Input Data</h6>
-                    <ul class="text-muted small ps-3 lh-lg mb-0">
-                        <li><b>Langkah 1:</b> Buat "Master Produk" di halaman ini (Contoh: "PS5").</li>
-                        <li><b>Langkah 2:</b> Buka halaman <span class="badge bg-secondary">Tambah Unit Stok</span> untuk mendaftarkan Serial Number fisik barang satu per satu.</li>
-                        <li>Hanya produk berstatus <b>Aktif</b> yang bisa dilihat pengunjung.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
+    </form>
 </div>
+
+<script>
+function previewImage() {
+    const file = document.getElementById('fileInput').files[0];
+    const preview = document.getElementById('imagePreview');
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            preview.innerHTML = `<img src="${e.target.result}" style="width: 100%; height: 100%; object-fit: contain;">`;
+        }
+        reader.readAsDataURL(file);
+    }
+}
+</script>

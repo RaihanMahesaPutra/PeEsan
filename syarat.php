@@ -26,6 +26,27 @@
         [data-bs-theme="dark"] .accordion-button { background-color: #1a1a1a; color: #fff; }
         [data-bs-theme="dark"] .accordion-button:not(.collapsed) { background-color: #222; color: #fff; }
         [data-bs-theme="dark"] .accordion-body { color: #ccc; }
+        
+        /* Dark Mode Overrides untuk Syarat */
+        [data-bs-theme="dark"] body { background-color: #0b0b0b; }
+        [data-bs-theme="dark"] .hero-terms { background-color: #050505; }
+        [data-bs-theme="dark"] .text-dark { color: #fff !important; }
+
+        [data-bs-theme="dark"] .accordion-item { 
+            background-color: #161616; 
+            border-color: #2a2a2a; 
+        }
+
+        [data-bs-theme="dark"] .accordion-button { 
+            background-color: #161616; 
+            color: #fff !important; 
+        }
+
+        [data-bs-theme="dark"] .accordion-button:not(.collapsed) {
+            background-color: #1f1f1f;
+        }
+
+        [data-bs-theme="dark"] .accordion-body { color: #aaa !important; }
     </style>
 </head>
 <body>

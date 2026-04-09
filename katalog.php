@@ -29,6 +29,31 @@
         
         /* Dukungan Dark Mode Khusus Halaman Ini */
         [data-bs-theme="dark"] .page-header { background-color: #161616; border-color: #2a2a2a; }
+        /* Dark Mode Overrides untuk Katalog */
+        [data-bs-theme="dark"] body { background-color: #0b0b0b; }
+        [data-bs-theme="dark"] .page-header { background-color: #111 !important; border-color: #222; }
+        [data-bs-theme="dark"] .page-title { color: #fff !important; }
+
+        [data-bs-theme="dark"] .search-box { 
+            background-color: #161616; 
+            border-color: #2a2a2a; 
+        }
+
+        [data-bs-theme="dark"] .product-card { 
+            background-color: #161616; 
+            border-color: #2a2a2a; 
+        }
+
+        [data-bs-theme="dark"] .card-img-container { background-color: #222; }
+        [data-bs-theme="dark"] .text-dark { color: #fff !important; }
+
+        /* Input Fields */
+        [data-bs-theme="dark"] .form-control, 
+        [data-bs-theme="dark"] .form-select {
+            background-color: #1f1f1f;
+            border-color: #333;
+            color: #fff;
+        }
     </style>
 </head>
 <body>
@@ -74,6 +99,7 @@
 
         <div class="row g-4">
             <?php
+            // Membangun kondisi query
             $kondisi_query = "WHERE products.status = 'Aktif'";
             
             if (isset($_GET['cari']) && trim($_GET['cari']) != '') {
@@ -85,10 +111,14 @@
                 $kondisi_query .= " AND products.platform_id = '$platform'";
             }
 
-            $query = "SELECT products.*, platforms.nama_platform 
+            // QUERY DIPERBAIKI: Menggunakan LEFT JOIN ke inventories untuk cek stok real-time
+            $query = "SELECT products.*, platforms.nama_platform,
+                      SUM(CASE WHEN inventories.status_ketersediaan = 'Tersedia' THEN 1 ELSE 0 END) as total_ready
                       FROM products 
                       JOIN platforms ON products.platform_id = platforms.id_platform 
+                      LEFT JOIN inventories ON products.id_barang = inventories.jenis_id
                       $kondisi_query
+                      GROUP BY products.id_barang
                       ORDER BY products.id_barang DESC";
             
             $result = mysqli_query($koneksi, $query);
@@ -97,6 +127,7 @@
                 while($row = mysqli_fetch_assoc($result)) {
                     $foto = "uploads/produk/" . $row['gambar_produk'];
                     $ada_foto = (!empty($row['gambar_produk']) && file_exists($foto));
+                    $ready_unit = $row['total_ready']; // Mendapatkan jumlah unit tersedia
             ?>
                     <div class="col-lg-4 col-md-6">
                         <div class="product-card h-100">
@@ -108,9 +139,16 @@
                                     <i class="bi bi-joystick display-3 text-muted opacity-25"></i>
                                 <?php endif; ?>
                                 
-                                <span class="position-absolute top-0 end-0 m-3 badge bg-white text-dark border shadow-sm rounded-pill px-3 py-2 fw-bold" style="font-size: 0.75rem;">
-                                    <i class="bi bi-check2-circle text-success me-1"></i> Ready
-                                </span>
+                                <!-- BADGE STOK DINAMIS -->
+                                <?php if($ready_unit > 0): ?>
+                                    <span class="position-absolute top-0 end-0 m-3 badge bg-white text-dark border shadow-sm rounded-pill px-3 py-2 fw-bold" style="font-size: 0.75rem;">
+                                        <i class="bi bi-check2-circle text-success me-1"></i> Ready: <?= $ready_unit ?> Unit
+                                    </span>
+                                <?php else: ?>
+                                    <span class="position-absolute top-0 end-0 m-3 badge bg-danger text-white border shadow-sm rounded-pill px-3 py-2 fw-bold" style="font-size: 0.75rem;">
+                                        <i class="bi bi-x-circle me-1"></i> Stok Habis
+                                    </span>
+                                <?php endif; ?>
                             </div>
                             
                             <div class="d-flex justify-content-between align-items-center mb-2">
@@ -127,7 +165,14 @@
                                     <span class="d-block text-muted small">Daily Rate</span>
                                     <span class="fw-bold fs-5 text-dark">Rp <?= number_format($row['harga_sewa_per_hari']) ?></span>
                                 </div>
-                                <a href="detail.php?id=<?= $row['id_barang'] ?>" class="btn-black btn-sm px-4 py-2">Details</a>
+
+                                <!-- TOMBOL DINAMIS: Redirect jika stok kosong -->
+                                <?php if($ready_unit > 0): ?>
+                                    <a href="detail.php?id=<?= $row['id_barang'] ?>" class="btn-black btn-sm px-4 py-2">Details</a>
+                                <?php else: ?>
+                                    <a href="index.php#katalog" class="btn btn-outline-secondary btn-sm px-3 py-2 rounded-pill fw-bold" style="font-size: 0.8rem;">Cek Lainnya</a>
+                                <?php endif; ?>
+
                             </div>
                         </div>
                     </div>

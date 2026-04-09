@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Srome Console - Premium Rental Experience</title>
+    <title>PeEsan - Premium Rental Experience</title>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
@@ -43,6 +43,49 @@
         .bubble-1 { width: 400px; height: 400px; top: -100px; left: -100px; }
         .bubble-2 { width: 500px; height: 500px; bottom: -200px; right: -100px; }
         .content-z { position: relative; z-index: 2; }
+        
+       	/* Dark Mode Overrides untuk Index */
+        [data-bs-theme="dark"] body { background-color: #0b0b0b; color: #e0e0e0; }
+        [data-bs-theme="dark"] .hero-section { background: #0b0b0b; }
+        [data-bs-theme="dark"] .hero-heading { color: #fff; }
+        [data-bs-theme="dark"] .text-dark { color: #fff !important; }
+
+        /* Card & Search Box */
+        [data-bs-theme="dark"] .search-card,
+        [data-bs-theme="dark"] .product-card,
+        [data-bs-theme="dark"] .category-card,
+        [data-bs-theme="dark"] .card.bg-light { 
+            background-color: #161616 !important; 
+            border-color: #2a2a2a !important; 
+        }
+
+        /* Category Card Text & Icon */
+        [data-bs-theme="dark"] .category-card { color: #fff; }
+        [data-bs-theme="dark"] .cat-icon { color: #fff !important; }
+
+        /* Section Backgrounds */
+        [data-bs-theme="dark"] section[style*="background: #fff"],
+        [data-bs-theme="dark"] section[style*="background: #f8f9fa"],
+        [data-bs-theme="dark"] .bg-white { 
+            background-color: #0b0b0b !important; 
+        }
+
+        /* Tombol */
+        [data-bs-theme="dark"] .btn-black { background: #fff; color: #000; border-color: #fff; }
+        [data-bs-theme="dark"] .btn-black:hover { background: #ccc; }
+        [data-bs-theme="dark"] .btn-outline-black { border-color: #fff; color: #fff; }
+        /* Penyesuaian Badge Premium di Beranda */
+        [data-bs-theme="dark"] .badge.bg-light.text-dark {
+            background-color: rgba(255, 255, 255, 0.1) !important; /* Latar belakang transparan tipis */
+            color: #f8f9fa !important; /* Warna teks putih cerah */
+            border: 1px solid rgba(255, 255, 255, 0.2) !important; /* Border halus */
+        }
+
+        /* Opsional: Membuat ikon bintang tetap kuning emas */
+        [data-bs-theme="dark"] .bi-star-fill.text-warning {
+            color: #ffc107 !important; 
+            filter: drop-shadow(0 0 5px rgba(255, 193, 7, 0.4));
+        }
     </style>
 </head>
 <body>
@@ -52,22 +95,20 @@
     <section class="hero-section">
         <div class="bubble bubble-1"></div>
         <div class="bubble bubble-2"></div>
-        <div class="container content-z">
-            <div class="row align-items-center">
-                <div class="col-lg-7">
-                    <div class="badge bg-light text-dark border rounded-pill px-3 py-2 fw-medium mb-3">
-                        <i class="bi bi-star-fill text-warning me-1"></i> Premium Console Rental
-                    </div>
-                    <h1 class="hero-heading">Professional <br> Rental Experience.</h1>
-                    <p class="hero-sub text-muted">High quality custom gaming experience for your needs. Sewa PlayStation terbaru dengan proses cepat, aman, dan terpercaya.</p>
-                    <div class="d-flex gap-3">
-                        <a href="#katalog" class="btn-black">Get Started</a>
-                    </div>
+        <div class="container content-z"> 
+            <div class="row align-items-center"> 
+                <div class="col-lg-7"> 
+                    <div class="badge bg-light text-dark border rounded-pill px-3 py-2 fw-medium mb-3"> 
+                        <i class="bi bi-star-fill text-warning me-1"></i> Premium Console Rental 
+                    </div> 
+                    <h1 class="hero-heading">Professional <br> Rental Experience.</h1> 
+                    <p class="hero-sub text-muted">High quality custom gaming experience for your needs. Sewa PlayStation terbaru dengan proses cepat, aman, dan terpercaya.</p> 
+                    <div class="d-flex gap-3"> <a href="#katalog" class="btn-black">Get Started</a> </div> 
                 </div>
-                <div class="col-lg-5 text-center position-relative mt-5 mt-lg-0 d-none d-lg-block">
-                    <i class="bi bi-controller text-dark" style="font-size: 16rem; opacity: 0.9; transform: rotate(-15deg); display: inline-block;"></i>
-                </div>
-            </div>
+                <div class="col-lg-5 text-center position-relative mt-5 mt-lg-0 d-none d-lg-block"> 
+                    <i class="bi bi-controller text-dark" style="font-size: 16rem; opacity: 0.9; transform: rotate(-15deg); display: inline-block;"></i> 
+                </div> 
+            </div> 
         </div>
     </section>
 
@@ -152,24 +193,30 @@
             <div class="d-flex justify-content-between align-items-end mb-4">
                 <div>
                     <h2 class="fw-bold mb-0">Rekomendasi Populer.</h2>
-                    <p class="text-muted mb-0">Konsol yang paling sering disewa minggu ini.</p>
+                    <p class="text-muted mb-0">Konsol yang tersedia untuk Anda sewa.</p>
                 </div>
                 <a href="katalog.php" class="text-dark fw-bold text-decoration-none border-bottom border-dark pb-1 d-none d-md-block">Lihat Semua</a>
             </div>
 
             <div class="row g-4">
                 <?php
-                $query = "SELECT products.*, platforms.nama_platform 
+                // Query yang disinkronkan dengan Admin: Munculkan produk meski stok unit fisik kosong
+                $query = "SELECT products.*, platforms.nama_platform, 
+                          SUM(CASE WHEN inventories.status_ketersediaan = 'Tersedia' THEN 1 ELSE 0 END) as total_ready
                           FROM products 
                           JOIN platforms ON products.platform_id = platforms.id_platform 
-                          WHERE products.status = 'Aktif'
-                          ORDER BY RAND() LIMIT 4";
+                          LEFT JOIN inventories ON products.id_barang = inventories.jenis_id
+                          WHERE products.status = 'Aktif' 
+                          GROUP BY products.id_barang
+                          ORDER BY products.id_barang DESC LIMIT 4";
+
                 $result = mysqli_query($koneksi, $query);
 
                 if (mysqli_num_rows($result) > 0) {
                     while($row = mysqli_fetch_assoc($result)) {
                         $foto = "uploads/produk/" . $row['gambar_produk'];
                         $ada_foto = (!empty($row['gambar_produk']) && file_exists($foto));
+                        $ready_unit = $row['total_ready'];
                         ?>
                         <div class="col-lg-3 col-md-6">
                             <div class="product-card h-100">
@@ -179,12 +226,21 @@
                                     <?php else: ?>
                                         <i class="bi bi-joystick display-4 text-muted opacity-25"></i>
                                     <?php endif; ?>
-                                    <span class="position-absolute top-0 end-0 m-2 badge bg-success bg-opacity-10 text-success rounded-pill px-2">Ready</span>
+
+                                    <?php if($ready_unit > 0): ?>
+                                        <span class="position-absolute top-0 end-0 m-2 badge bg-success bg-opacity-10 text-success rounded-pill px-2">
+                                            Ready: <?= $ready_unit ?> Unit
+                                        </span>
+                                    <?php else: ?>
+                                        <span class="position-absolute top-0 end-0 m-2 badge bg-danger bg-opacity-10 text-danger rounded-pill px-2">
+                                            Stok Habis
+                                        </span>
+                                    <?php endif; ?>
                                 </div>
-                                
+
                                 <span class="text-muted small fw-bold text-uppercase d-block mb-1"><?= $row['nama_platform'] ?></span>
                                 <h5 class="fw-bold mb-3"><?= $row['nama_jenis'] ?></h5>
-                                
+
                                 <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
                                     <div>
                                         <span class="fw-bold fs-6">Rp <?= number_format($row['harga_sewa_per_hari']) ?></span><small class="text-muted">/hari</small>
@@ -195,6 +251,8 @@
                         </div>
                         <?php
                     }
+                } else {
+                    echo "<div class='col-12 text-center text-muted py-5'>Maaf, saat ini belum ada produk yang tersedia.</div>";
                 }
                 ?>
             </div>
@@ -204,30 +262,6 @@
         </div>
     </section>
 
-    <section class="py-5">
-        <div class="container">
-            <div class="row g-4">
-                <div class="col-md-6">
-                    <div class="promo-card promo-bg-1 shadow-lg">
-                        <span class="badge bg-danger mb-3 px-3 py-2 rounded-pill">Hot Promo</span>
-                        <h3 class="fw-bold mb-2">Paket PS5 + 2 Stick</h3>
-                        <p class="text-white-50 mb-4">Main berdua bareng teman lebih asik. Diskon 15% khusus penyewaan di akhir pekan (Weekend).</p>
-                        <a href="katalog.php" class="btn btn-light fw-bold rounded-pill px-4">Klaim Promo</a>
-                        <i class="bi bi-controller position-absolute" style="font-size: 10rem; right: -20px; bottom: -40px; opacity: 0.1; transform: rotate(-20deg);"></i>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="promo-card promo-bg-2 shadow-lg">
-                        <span class="badge bg-dark mb-3 px-3 py-2 rounded-pill text-info">Paket Bundle</span>
-                        <h3 class="fw-bold mb-2">PS4 Pro + TV 32"</h3>
-                        <p class="text-white-50 mb-4">Gak punya TV di kosan? Tenang, kami sewakan lengkap dengan Smart TV 32 Inch. Langsung main!</p>
-                        <a href="katalog.php" class="btn btn-light fw-bold rounded-pill px-4">Lihat Paket</a>
-                        <i class="bi bi-tv position-absolute" style="font-size: 10rem; right: -20px; bottom: -40px; opacity: 0.2; transform: rotate(10deg);"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <section class="py-5 bg-white">
         <div class="container">
@@ -279,27 +313,22 @@
                 <div class="col">
                     <i class="bi bi-playstation display-4 text-primary mb-3 d-block"></i>
                     <h6 class="fw-bold">PlayStation Terbaru</h6>
-                    <p class="small text-muted">Unit generasi terbaru selalu update.</p>
                 </div>
                 <div class="col">
                     <i class="bi bi-phone-vibrate display-4 text-primary mb-3 d-block"></i>
                     <h6 class="fw-bold">Booking Online</h6>
-                    <p class="small text-muted">Cek stok & pesan langsung dari HP.</p>
                 </div>
                 <div class="col">
                     <i class="bi bi-tag display-4 text-primary mb-3 d-block"></i>
                     <h6 class="fw-bold">Harga Terjangkau</h6>
-                    <p class="small text-muted">Banyak promo & paket diskon.</p>
                 </div>
                 <div class="col">
                     <i class="bi bi-tools display-4 text-primary mb-3 d-block"></i>
                     <h6 class="fw-bold">Barang Terawat</h6>
-                    <p class="small text-muted">Rutin dicek & dibersihkan.</p>
                 </div>
                 <div class="col">
                     <i class="bi bi-truck display-4 text-primary mb-3 d-block"></i>
                     <h6 class="fw-bold">Antar Jemput</h6>
-                    <p class="small text-muted">Kurir siap antar sampai depan pintu.</p>
                 </div>
             </div>
         </div>
@@ -394,7 +423,7 @@
                             </h2>
                             <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body text-muted pt-0 border-top mt-2">
-                                    Tentu bisa! Kami menyediakan layanan *Fast Delivery*. Biaya ongkos kirim akan disesuaikan dengan jarak dari lokasi toko kami menggunakan tarif ojek online standar.
+                                    Tentu bisa! Kami menyediakan layanan *Fast Delivery*. Biaya ongkos kirim akan disesuaikan dengan jarak dari lokasi toko kami.
                                 </div>
                             </div>
                         </div>
@@ -407,7 +436,7 @@
                             </h2>
                             <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body text-muted pt-0 border-top mt-2">
-                                    Harap hubungi Admin via WhatsApp maksimal <b>6 jam sebelum</b> waktu sewa Anda habis. Jika unit tidak sedang di-booking oleh pelanggan lain, Anda bisa langsung mentransfer biaya perpanjangannya.
+                                    Harap hubungi Admin via WhatsApp maksimal 6 jam sebelum waktu sewa habis.
                                 </div>
                             </div>
                         </div>
@@ -422,7 +451,7 @@
             <div class="card border-0 text-center text-white rounded-4 overflow-hidden shadow-lg p-5" style="background: #000;">
                 <div class="position-relative z-2">
                     <h2 class="display-5 fw-bold mb-3">Siap Main PlayStation?</h2>
-                    <p class="lead text-white-50 mb-4">Ribuan jam gameplay menanti Anda. Pesan sekarang sebelum kehabisan slot liburan.</p>
+                    <p class="lead text-white-50 mb-4">Ribuan jam gameplay menanti Anda. Pesan sekarang sebelum kehabisan slot.</p>
                     <div class="d-flex justify-content-center gap-3">
                         <a href="katalog.php" class="btn btn-outline-light fw-bold rounded-pill px-5 py-3">Sewa Sekarang</a>
                         <a href="syarat.php" class="btn btn-outline-light rounded-pill px-5 py-3">Baca Aturan</a>

@@ -8,6 +8,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- SweetAlert2 Library -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     
     <script>
         (function() {
@@ -25,6 +27,10 @@
         .btn-black:hover { background: #333; transform: translateY(-2px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
         .theme-btn { position: absolute; top: 20px; right: 20px; width: 45px; height: 45px; border-radius: 50%; background: #fff; border: 1px solid #eaeaea; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: 0.3s; }
         
+        /* SweetAlert Dark Mode Sync */
+        [data-bs-theme="dark"] .swal2-popup { background-color: #1e1e1e !important; color: #fff !important; }
+        [data-bs-theme="dark"] .swal2-title, [data-bs-theme="dark"] .swal2-html-container { color: #fff !important; }
+
         [data-bs-theme="dark"] body { background-color: #121212; }
         [data-bs-theme="dark"] .auth-card { background-color: #1e1e1e; border-color: #333; }
         [data-bs-theme="dark"] .form-control { background-color: #2a2a2a; border-color: #444; color: #fff; }
@@ -80,16 +86,38 @@
 
                 mysqli_query($koneksi, "UPDATE users SET last_login = NOW() WHERE id_users = '{$row['id_users']}'");
 
-                if ($row['role'] == 'admin') {
-                    echo "<script>window.location='admin_dashboard.php';</script>";
-                } else {
-                    echo "<script>window.location='index.php';</script>";
-                }
+                $target_page = ($row['role'] == 'admin') ? 'admin_dashboard.php' : 'index.php';
+                
+                echo "<script>
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Login Berhasil',
+                        text: 'Selamat datang, " . $row['nama'] . "!',
+                        showConfirmButton: false,
+                        timer: 1500
+                    }).then(() => {
+                        window.location.href = '$target_page';
+                    });
+                </script>";
             } else {
-                echo "<script>alert('Password salah!');</script>";
+                echo "<script>
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Password Salah',
+                        text: 'Mohon periksa kembali password Anda.',
+                        confirmButtonColor: '#000'
+                    });
+                </script>";
             }
         } else {
-            echo "<script>alert('Email tidak ditemukan!');</script>";
+            echo "<script>
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Email Tidak Ada',
+                    text: 'Akun dengan email ini tidak ditemukan.',
+                    confirmButtonColor: '#000'
+                });
+            </script>";
         }
     }
     ?>

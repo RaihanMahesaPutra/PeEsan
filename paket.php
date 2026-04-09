@@ -48,7 +48,7 @@
 
     <div class="container py-4 mb-5">
 
-        <div class="text-center mb-5 pb-3">
+        <div class="text-center mb-5 pb-3 mt-5">
             <span class="badge bg-secondary bg-opacity-10 text-muted rounded-pill px-3 py-2 mb-3 fw-medium">Pricing Plan</span>
             <h2 class="fw-bold display-5 mb-2 text-dark">Paket Sewa Konsol.</h2>
             <p class="text-muted fs-5">Pilih paket durasi yang paling cocok untuk gaya bermain Anda.</p>
